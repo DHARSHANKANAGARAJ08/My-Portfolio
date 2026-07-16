@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { FiAward, FiBookOpen, FiCode, FiDownload } from "react-icons/fi";
 import { 
   SiReact, 
@@ -42,19 +43,46 @@ export default function About() {
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '50px 50px' }}></div>
         <div className="absolute inset-0 z-[15] pointer-events-none" style={{ background: "radial-gradient(circle at 30% 50%, transparent 20%, rgba(0,0,0,0.9) 100%)" }}></div>
 
-        {/* --- STATIC FRAME IMAGE (LEFT 45%) --- */}
-        <div className="absolute inset-y-0 left-0 w-[45%] z-10 pointer-events-none overflow-hidden hidden lg:block" style={{ WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)', maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)' }}>
-            <img 
-               src="/images/ezgif-frame-240.jpg" 
-               alt="About Profile" 
-               className="w-full h-full object-cover opacity-50 grayscale" 
-            />
-        </div>
+        {/* --- PROFILE PHOTO (LEFT 45%) --- */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+          className="absolute inset-y-0 left-0 w-[45%] z-10 pointer-events-none overflow-hidden hidden lg:block about-photo-panel"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%)',
+            maskImage:       'linear-gradient(to right, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          {/* Blue glow behind photo */}
+          <div className="absolute inset-0 z-0" style={{ background: 'radial-gradient(ellipse 70% 70% at 40% 50%, rgba(59,130,246,0.18) 0%, transparent 70%)' }} />
+
+          {/* The actual photo */}
+          <img
+            src="/images/dharshan.jpg"
+            alt="Dharshan K"
+            className="w-full h-full object-cover object-top opacity-60 grayscale"
+            style={{ objectPosition: 'center 10%' }}
+          />
+
+          {/* Scan-line overlay for futuristic look */}
+          <div
+            className="absolute inset-0 z-[2] pointer-events-none opacity-[0.06]"
+            style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, #fff 3px, #fff 4px)' }}
+          />
+
+          {/* Bottom-to-top blue edge light */}
+          <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-blue-500/10 to-transparent z-[3]" />
+
+          {/* Glowing vertical accent line */}
+          <div className="absolute right-0 top-0 h-full w-[1px] bg-gradient-to-b from-transparent via-blue-500/40 to-transparent z-[4]" />
+        </motion.div>
 
         {/* --- CONTENT (RIGHT 55%) --- */}
         <div className="relative z-[50] w-full lg:w-[80%] flex flex-col md:flex-row items-center justify-end">
             
-            {/* Visual Gap for the face mask area */}
+            {/* Visual Gap for glow area */}
             <div className="hidden lg:block w-[35%] h-full"></div>
 
             {/* Main Content Pane */}
