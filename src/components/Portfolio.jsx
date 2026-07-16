@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const projectData = [
   {
-    image: "/images/online.jpg.jpg",
+    image: "/images/online.jpg",
     title: "Online_Surveys Management System",
     tags: [],
     link: "#",
