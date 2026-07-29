@@ -18,7 +18,7 @@ const projectData = [
     github: "#",
   },
   {
-    image: ""C:\Users\dhars\Downloads\OIP.jpg"",
+    image: "/images/emotiontracker.jpg",
     title: "Emotiontracker",
     tags: [],
     link: "#",
