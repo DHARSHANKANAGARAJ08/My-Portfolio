@@ -1,24 +1,27 @@
 import React from "react";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { motion } from "framer-motion";
+import onlineImg from "../assets/online.jpg";
+import patientRiskImg from "../assets/patient_risk_prediction.jpg";
+import facialEmotionImg from "../assets/facial emotion detection.jpg";
 
 const projectData = [
   {
-    image: "/images/online.jpg",
+    image: onlineImg,
     title: "Online_Surveys Management System",
     tags: [],
     link: "#",
     github: "#",
   },
   {
-    image: "/images/patient_risk_prediction.jpg",
+    image: patientRiskImg,
     title: "Patient-Risk-Prediction",
     tags: [],
     link: "#",
     github: "#",
   },
   {
-    image: "/images/facial emotion detection.jpg",
+    image: facialEmotionImg,
     title: "facial emotion detection",
     tags: [],
     link: "#",
