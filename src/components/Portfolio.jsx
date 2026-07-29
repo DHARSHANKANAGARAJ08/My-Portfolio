@@ -18,8 +18,8 @@ const projectData = [
     github: "#",
   },
   {
-    image: "/images/emotiontracker.jpg",
-    title: "Emotiontracker",
+    image: "/images/facial emotion detection.jpg",
+    title: "facial emotion detection",
     tags: [],
     link: "#",
     github: "#",
